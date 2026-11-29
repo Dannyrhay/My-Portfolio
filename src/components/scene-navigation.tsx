@@ -95,7 +95,7 @@ export function SceneNavigation() {
       select(sceneTarget(location.hash) ?? panels[0], false)
 
       function modalOpen() {
-        return Boolean(document.querySelector('[role="dialog"][data-state="open"]'))
+        return root.hasAttribute("data-intro") || Boolean(document.querySelector('[role="dialog"][data-state="open"]'))
       }
 
       function onWheel(event: WheelEvent) {

@@ -1,0 +1,116 @@
+#portfolio-intro[hidden] { display: none; }
+
+#portfolio-intro {
+  --paper: #fff;
+  --ink: #111;
+  --rule: #ccc;
+  --intro-ease: cubic-bezier(.65, 0, .18, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  touch-action: manipulation;
+}
+:root[data-theme="dark"] #portfolio-intro { --paper: #111; --ink: #fafafa; --rule: #494949; }
+.intro-paper { position: absolute; inset: 0; z-index: -1; background: var(--paper); }
+.intro-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: .8rem clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+#skip-intro {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 100vmax;
+  padding: .45rem 1rem;
+  color: inherit;
+  background: var(--paper);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+#skip-intro:hover { border-color: currentColor; }
+#skip-intro:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.intro-signature { width: max-content; max-width: 90vw; }
+.intro-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .025em;
+  font-family: "Plus Jakarta Sans Variable", Arial, sans-serif;
+  font-size: min(36vw, 42svh, 22rem);
+  font-weight: 820;
+  line-height: .92;
+}
+.intro-letter { display: block; letter-spacing: -.055em; padding-right: .055em; }
+.intro-o {
+  position: relative;
+  top: .035em;
+  display: grid;
+  place-items: center;
+  width: .76em;
+  height: .74em;
+}
+.intro-o::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.intro-photo {
+  position: relative;
+  display: block;
+  width: .435em;
+  height: .54375em;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.intro-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin-top: clamp(.8rem, 3vh, 1.8rem);
+  padding-top: .8rem;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(.7rem, 1.3vw, .875rem);
+}
+.intro-caption span:last-child { font-weight: 650; }
+
+@keyframes intro-set-letter {
+  from { opacity: 0; transform: translateX(var(--arrival)); }
+  to { opacity: 1; transform: none; }
+}
+.intro-d { --arrival: -.24em; }
+.intro-b { --arrival: .24em; }
+[data-intro="opening"] .intro-letter { animation: intro-set-letter 580ms var(--intro-ease) both; }
+[data-intro="leaving"] :is(.intro-bar, .intro-caption) { opacity: 0; }
+.intro-bar, .intro-caption, .intro-o::before { transition: opacity 280ms ease; }
+[data-intro="leaving"] .intro-o::before { opacity: 0; }
+[data-intro="leaving"] .intro-letter {
+  opacity: 0;
+  transform: translateX(var(--arrival));
+  transition: transform 650ms var(--intro-ease), opacity 350ms ease;
+}
+[data-intro="leaving"] .intro-paper { opacity: 0; transition: opacity 620ms var(--intro-ease); }
+[data-intro="leaving"] #home .portrait-window img { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-intro *, #portfolio-intro ::before { animation: none; transition: none; }
+}

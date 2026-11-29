@@ -8,6 +8,7 @@
     <meta property="og:description" content="Selected work and experience in web development, APIs, and mobile-money integrations." />
     <meta property="og:type" content="website" />
     <link rel="icon" href="./Asserts/icons8-portfolio-32.png" />
+    <link rel="stylesheet" href="./src/intro.css" />
     <title>Daniel Oppong-Boah | Full-stack Software Engineer</title>
     <script>
       let savedTheme
@@ -22,7 +23,27 @@
     </script>
   </head>
   <body>
+    <aside id="portfolio-intro" hidden aria-label="Portfolio introduction">
+      <div class="intro-paper" aria-hidden="true"></div>
+      <header class="intro-bar">
+        <span>Daniel Oppong-Boah</span>
+        <button type="button" id="skip-intro">Skip intro <span aria-hidden="true">↗</span></button>
+      </header>
+      <div class="intro-signature">
+        <div class="intro-monogram" aria-hidden="true">
+          <span class="intro-letter intro-d">D</span>
+          <span class="intro-o">
+            <img class="intro-photo" src="./Asserts/pic1.jpg" alt="" width="864" height="1080" loading="lazy" />
+          </span>
+          <span class="intro-letter intro-b">B</span>
+        </div>
+        <div class="intro-caption">
+          <span>Full-stack software engineer</span><span>Accra, Ghana</span>
+        </div>
+      </div>
+    </aside>
     <div id="root"></div>
+    <script src="/portfolio-intro.js"></script>
     <noscript>Enable JavaScript to browse the portfolio, or get in touch directly. <a href="mailto:danieloppong757@gmail.com">Email Daniel</a>.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

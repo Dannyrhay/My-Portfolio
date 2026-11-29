@@ -218,6 +218,10 @@ function Contact() {
 }
 
 export default function App() {
+  useEffect(() => {
+    document.dispatchEvent(new Event("portfolio:ready"))
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
