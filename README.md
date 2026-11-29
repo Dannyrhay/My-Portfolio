@@ -17,6 +17,8 @@ Open the URL printed by Vite. To check the production build, run `npm run build`
 
 Edit [`src/content/portfolio.ts`](src/content/portfolio.ts) to update projects, experience, education, skills, and contact details. Add entries to a project's optional `links` array with a `label` and `url` for each demo or repository. The links appear in the project details.
 
+When changing `profile.email`, update the fallback `mailto:` link in the `<noscript>` block of [`index.html`](index.html) to match.
+
 ## Continuous integration
 
 The **Portfolio CI** workflow runs on branch pushes and pull requests into `main`. It installs dependencies from the lockfile, type-checks and builds the app, then runs Chromium against the production build under a test subdirectory. The smoke tests cover the home portrait, project details, direct section links, and mobile contact navigation.

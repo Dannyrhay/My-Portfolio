@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button"
 
 type Position = { current: number; labels: string[]; ids: string[]; direction: number }
 
-function panelForHash(hash: string) {
+function sceneTarget(hash: string) {
   const target = document.getElementById(hash.slice(1))
-  return target?.closest<HTMLElement>("[data-scene]")
+  return target?.closest("[data-scene]") ? target : null
 }
 
 function hasRoom(panel: HTMLElement, direction: number) {
@@ -31,10 +31,11 @@ export function SceneNavigation() {
     let startTouch: { x: number; y: number; atTop: boolean; atBottom: boolean } | null = null
     let stopListening = () => {}
 
-    function select(index: number, animate: boolean, fromAbove = false, focus = false) {
-      if (!panels[index]) return
+    function select(target: HTMLElement, animate: boolean, fromAbove = false, focus = false) {
+      const incoming = target.closest<HTMLElement>("[data-scene]")
+      if (!incoming) return
+      const index = panels.indexOf(incoming)
       const outgoing = panels[current]
-      const incoming = panels[index]
       const direction = index >= current ? 1 : -1
       const wasInside = outgoing.contains(document.activeElement)
       current = index
@@ -50,12 +51,18 @@ export function SceneNavigation() {
         moving = true
       }
 
-      incoming.scrollTop = fromAbove && direction < 0 ? incoming.scrollHeight : 0
+      if (target === incoming) {
+        incoming.scrollTop = fromAbove && direction < 0 ? incoming.scrollHeight : 0
+      } else {
+        const offset = target.getBoundingClientRect().top - incoming.getBoundingClientRect().top
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+        incoming.scrollTop += offset - incoming.clientTop - margin
+      }
       if (focus || wasInside) {
-        const heading = incoming.querySelector<HTMLElement>("h1,h2,h3")
-        if (heading) {
-          heading.tabIndex = -1
-          heading.focus({ preventScroll: true })
+        const destination = target === incoming ? incoming.querySelector<HTMLElement>("h1,h2,h3") : target
+        if (destination) {
+          if (destination.tabIndex < 0) destination.tabIndex = -1
+          destination.focus({ preventScroll: true })
         }
       }
       setPosition({ current, labels, ids, direction })
@@ -65,18 +72,18 @@ export function SceneNavigation() {
       const next = current + direction
       if (!panels[next] || moving) return
       history.replaceState(history.state, "", "#" + ids[next])
-      select(next, true, true, focus)
+      select(panels[next], true, true, focus)
     }
 
     function syncHash(focus = false) {
-      const index = panels.indexOf(panelForHash(location.hash) ?? panels[0])
-      if (index !== current) select(index, true, false, focus)
+      const target = sceneTarget(location.hash) ?? panels[0]
+      if (target !== panels[current]) select(target, true, false, focus)
     }
 
     function configure() {
       stopListening()
       if (!motion.matches) {
-        const target = panelForHash(location.hash) ?? panels[current]
+        const target = sceneTarget(location.hash) ?? panels[current]
         setPosition(null)
         target?.scrollIntoView({ behavior: "instant" })
         return
@@ -85,7 +92,7 @@ export function SceneNavigation() {
       const listeners = new AbortController()
       const { signal } = listeners
       root.dataset.paged = ""
-      select(panels.indexOf(panelForHash(location.hash) ?? panels[0]), false)
+      select(sceneTarget(location.hash) ?? panels[0], false)
 
       function modalOpen() {
         return Boolean(document.querySelector('[role="dialog"][data-state="open"]'))
@@ -123,7 +130,7 @@ export function SceneNavigation() {
           const next = event.key === "Home" ? 0 : panels.length - 1
           if (next !== current) {
             history.replaceState(history.state, "", "#" + ids[next])
-            select(next, true, false, true)
+            select(panels[next], true, false, true)
           } else {
             panels[current].scrollTop = next === 0 ? 0 : panels[current].scrollHeight
           }
@@ -156,20 +163,22 @@ export function SceneNavigation() {
         const dy = startTouch.y - event.touches[0].clientY
         const dx = startTouch.x - event.touches[0].clientX
         if (Math.abs(dy) <= Math.abs(dx) || !(dy > 0 ? startTouch.atBottom : startTouch.atTop)) return
+        const direction = Math.sign(dy)
+        if (hasRoom(panels[current], direction)) return
         if (event.cancelable) event.preventDefault()
         if (Math.abs(dy) < 36) return
         startTouch = null
-        step(Math.sign(dy))
+        step(direction)
       }
 
       function onClick(event: MouseEvent) {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
         const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null
-        const panel = link && panelForHash(link.hash)
-        if (!link || !panel) return
+        const target = link && sceneTarget(link.hash)
+        if (!link || !target) return
         event.preventDefault()
         if (location.hash !== link.hash) history.pushState(history.state, "", link.hash)
-        select(panels.indexOf(panel), true, false, true)
+        select(target, true, false, true)
       }
 
       function onAnimationEnd(event: AnimationEvent) {

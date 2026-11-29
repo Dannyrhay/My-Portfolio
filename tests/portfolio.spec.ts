@@ -26,3 +26,55 @@ test("a mobile visitor can open a section link and navigate to contact", async (
   await expect(page.getByRole("link", { name: "Gmail", exact: true })).toBeInViewport()
   await expect(page).toHaveURL(/\/preview\/#contact$/)
 })
+
+test("nested project links scroll the featured article into position", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 })
+  const article = page.locator("#featured-projects")
+  async function expectArticleAtStart() {
+    await expect(page).toHaveURL(/#featured-projects$/)
+    await expect.poll(() => article.evaluate(target => {
+      const panel = target.closest("[data-scene]")!
+      const inset = target.getBoundingClientRect().top - panel.getBoundingClientRect().top
+      return panel.hasAttribute("data-current") && Math.abs(inset) <= parseFloat(getComputedStyle(target).scrollMarginTop) + 1
+    })).toBe(true)
+  }
+
+  await page.goto("./#projects")
+  await page.getByRole("link", { name: "Featured", exact: true }).click()
+  await expectArticleAtStart()
+  await page.goto("about:blank")
+  await page.goto("./#featured-projects")
+  await expectArticleAtStart()
+
+  // Deliver a same-panel hash change independently of the browser's native anchor scrolling.
+  await page.evaluate(() => {
+    history.replaceState(history.state, "", "#projects")
+    document.getElementById("projects")!.scrollTop = 0
+    history.pushState(history.state, "", "#featured-projects")
+    window.dispatchEvent(new HashChangeEvent("hashchange"))
+  })
+  await expectArticleAtStart()
+})
+
+test("a swipe advances only when its scene stays at the boundary", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 })
+  await page.goto("./#experience")
+  const panel = page.locator("#experience[data-current]")
+  const swipeUp = (startRoom: number, liveRoom: number) => panel.evaluate((scene, room) => {
+    const bottom = scene.scrollHeight - scene.clientHeight
+    const touch = (clientY: number) => new Touch({ identifier: 1, target: scene, clientX: 80, clientY })
+    scene.scrollTop = bottom - room.startRoom
+    scene.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [touch(200)] }))
+    scene.scrollTop = bottom - room.liveRoom
+    const move = new TouchEvent("touchmove", { bubbles: true, cancelable: true, touches: [touch(140)] })
+    scene.dispatchEvent(move)
+    scene.dispatchEvent(new TouchEvent("touchend", { bubbles: true }))
+    return move.defaultPrevented
+  }, { startRoom, liveRoom })
+
+  expect(await swipeUp(0, 80)).toBe(false)
+  expect(await swipeUp(80, 0)).toBe(false)
+  await expect(page).toHaveURL(/#experience$/)
+  expect(await swipeUp(0, 0)).toBe(true)
+  await expect(page).toHaveURL(/#about$/)
+})
