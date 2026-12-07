@@ -2,6 +2,7 @@ import { CalendarDays, ScanFace } from "lucide-react"
 
 import newsScreenshot from "../../Asserts/NewsDetectorApp.png"
 import eaglesLogo from "@/assets/eagles-logo.webp"
+import exiaOrganics from "@/assets/exia-organics.webp"
 import onaStudio from "@/assets/ona-studio.webp"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -10,6 +11,7 @@ import { apiProjects, featuredProjects, otherProjects, type Project } from "@/co
 
 const projectArtwork: Partial<Record<string, { src: string; alt: string; className: string }>> = {
   ona: { src: onaStudio, alt: "Recording microphone and pop filter from the ONA Play site", className: "art-ona" },
+  exia: { src: exiaOrganics, alt: "Exia Organics loading screen with its animated sprout logo", className: "art-exia" },
   eagles: { src: eaglesLogo, alt: "", className: "art-eagles" },
   news: {
     src: newsScreenshot,

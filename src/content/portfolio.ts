@@ -65,18 +65,18 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
-    id: "news",
-    title: "News Detector",
-    category: "Machine learning & NLP",
-    summary: "A Streamlit app that uses natural language processing and a machine-learning model to classify submitted news text.",
-    stack: ["Python", "Streamlit", "NLP"],
+    id: "exia",
+    title: "Exia Organics",
+    category: "Natural haircare e-commerce",
+    summary: "A Ghanaian haircare shop for handcrafted herbal shampoos, conditioners, growth butter, and repair oils, with product discovery and WhatsApp ordering.",
+    stack: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
     contributions: [
-      "Built a Python classification pipeline using natural language processing and machine learning.",
-      "Created a responsive Streamlit interface that accepts text and displays the model's prediction.",
+      "Built a responsive storefront with product catalog and detailed product pages.",
+      "Connected product discovery to direct ordering through WhatsApp.",
     ],
     links: [
-      { label: "Live demo", url: "https://newsdetectorapp77.streamlit.app/" },
-      { label: "GitHub", url: "https://github.com/Dannyrhay/NewsDetectorApp.github.io" },
+      { label: "Live site", url: "https://exiaorganics.com/" },
+      { label: "GitHub", url: "https://github.com/Dannyrhay/Exia-Organics" },
     ],
   },
 ]
@@ -110,6 +110,21 @@ export const apiProjects: Project[] = [
 
 export const otherProjects: Project[] = [
   {
+    id: "news",
+    title: "News Detector",
+    category: "Machine learning & NLP",
+    summary: "A Streamlit app that uses natural language processing and a machine-learning model to classify submitted news text.",
+    stack: ["Python", "Streamlit", "NLP"],
+    contributions: [
+      "Built a Python classification pipeline using natural language processing and machine learning.",
+      "Created a responsive Streamlit interface that accepts text and displays the model's prediction.",
+    ],
+    links: [
+      { label: "Live demo", url: "https://newsdetectorapp77.streamlit.app/" },
+      { label: "GitHub", url: "https://github.com/Dannyrhay/NewsDetectorApp.github.io" },
+    ],
+  },
+  {
     id: "donations",
     title: "Jesus Mission Fund",
     category: "USSD & mobile money",
@@ -129,7 +144,10 @@ export const otherProjects: Project[] = [
     summary: "A responsive React website for browsing property listings.",
     stack: ["React"],
     contributions: ["Built a single-page application that presents property listings in a responsive layout."],
-    links: [{ label: "GitHub", url: "https://github.com/Dannyrhay/Covenant-Terrains-Website" }],
+    links: [
+      { label: "Live site", url: "https://covenantterrains.netlify.app/" },
+      { label: "GitHub", url: "https://github.com/Dannyrhay/Covenant-Terrains-Website" },
+    ],
   },
   {
     id: "wedding",
