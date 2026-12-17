@@ -6,14 +6,8 @@
 }
 
 .work-scene + .work-scene { border-top: 1px solid var(--border); }
-.scene-inner.more-projects { margin-block: 0; }
 .scene-inner .project-lead { flex-shrink: 0; }
-.project-lead .project-art { aspect-ratio: auto; min-height: clamp(18rem, 46vh, 34rem); }
-.project-lead .art-eagles img { width: min(62%, 20rem); }
-.project-lead .art-news { background: #181c26; }
-.project-lead .art-news img { width: 87%; border-color: #383d4c; }
-.project-lead h3 { font-size: clamp(2.4rem, 5.6vw, 5.1rem); }
-.project-lead .project-card-body { padding: clamp(1.3rem, 3.5vw, 3.3rem); }
+.project-lead .project-art { min-height: clamp(18rem, 46vh, 34rem); }
 .title-mask { overflow: clip; }
 .title-mask > span { display: block; }
 .project-card h3.title-mask { padding-block: .09em; margin-block: -.09em; }
@@ -104,7 +98,6 @@ html[data-paged] {
   .section-heading .work-index { column-gap: .85rem; }
   .project-lead .project-art { min-height: clamp(9rem, 25svh, 16rem); }
   .project-lead .art-eagles img { height: clamp(6rem, 20svh, 12rem); }
-  .project-lead .art-news img { width: min(78%, 20rem); }
   [data-paged] .hero-layout { gap: 1.25rem; }
   [data-paged] .testimonials-section { padding-block: clamp(1rem, 2.5svh, 1.5rem); }
 }

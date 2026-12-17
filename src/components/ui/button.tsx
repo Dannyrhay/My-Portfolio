@@ -12,7 +12,6 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         outline: "border border-border bg-transparent hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-4",
@@ -41,4 +40,4 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+export { Button }

@@ -1,7 +1,18 @@
-# graft's local graph cache — regenerable, not committed (run `graft build`).
-/.graft-local/
+# Dependencies and build output
 /node_modules/
 /dist/
 /test-results/
-/artifacts/portfolio-dist.zip
 /*.tsbuildinfo
+
+# Local scratch work
+/artifacts/
+/output/
+/tmp/
+
+# Local tool state and caches — regenerable, never committed
+.claude/
+/.graft-local/
+/graft/
+/.fallow/
+/.impeccable/
+/.livemap/

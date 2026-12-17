@@ -78,3 +78,25 @@ test("a swipe advances only when its scene stays at the boundary", async ({ page
   expect(await swipeUp(0, 0)).toBe(true)
   await expect(page).toHaveURL(/#about$/)
 })
+
+// Paged mode hides native page scrolling, so a broken key handler would trap keyboard users.
+test("keyboard paging moves between scenes and focuses each heading", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("dob-portfolio-intro-seen", "1"))
+  await page.goto("./#home")
+  await expect(page.locator("#home[data-current]")).toBeVisible()
+
+  // PageDown scrolls a tall scene first, then turns to the next one at its end.
+  await expect(async () => {
+    await page.keyboard.press("PageDown")
+    await expect(page).toHaveURL(/#projects$/, { timeout: 500 })
+  }).toPass()
+  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeFocused()
+
+  await page.keyboard.press("End")
+  await expect(page).toHaveURL(/#contact$/)
+  await expect(page.getByRole("heading", { name: "Let’s talk" })).toBeFocused()
+
+  await page.keyboard.press("Home")
+  await expect(page).toHaveURL(/#home$/)
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused()
+})

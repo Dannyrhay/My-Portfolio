@@ -8,18 +8,17 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "border-border text-foreground",
       },
     },
-    defaultVariants: { variant: "secondary" },
+    defaultVariants: { variant: "outline" },
   },
 )
 
 function Badge({
-  className, variant = "secondary", ...props
+  className, variant = "outline", ...props
 }: ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
   return <span data-slot="badge" className={cn(badgeVariants({ variant, className }))} {...props} />
 }
 
-export { Badge, badgeVariants }
+export { Badge }

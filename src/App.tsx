@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { CodeXml, Mail, MapPin, Moon, Quote, Sun } from "lucide-react"
 
 import portrait from "../Asserts/pic1.jpg"
-import weddingPortrait from "../Asserts/testimonials .jpg"
+import weddingPortrait from "@/assets/wedding-testimonial.webp"
 import { MobileMenu } from "@/components/mobile-menu"
 import { ProjectWork } from "@/components/project-work"
 import { SceneNavigation } from "@/components/scene-navigation"
@@ -27,6 +27,7 @@ function Header() {
     setDark(!dark)
 
     try {
+      // index.html reads this key before first paint; keep the two in sync.
       localStorage.setItem("portfolio-theme", theme)
     } catch {
       // The choice still applies to the current page if storage is blocked.
@@ -58,6 +59,7 @@ function Header() {
 }
 
 function Hero() {
+  const [firstName, ...surname] = profile.name.split(" ")
   return (
     <section data-scene="Introduction" id="home" aria-labelledby="hero-heading">
       <div className="page-wrap hero-layout">
@@ -68,7 +70,7 @@ function Hero() {
           <figcaption><MapPin aria-hidden="true" /> {profile.location}</figcaption>
         </figure>
         <div className="hero-copy">
-          <h1 id="hero-heading">Daniel <span>Oppong-Boah</span></h1>
+          <h1 id="hero-heading">{firstName} <span>{surname.join(" ")}</span></h1>
           <p className="hero-role">{profile.role}</p>
           <p className="hero-description">
             I build web products from the ground up, taking ideas from a rough sketch to a working release.
@@ -93,7 +95,7 @@ function Experience() {
         </div>
         <ol className="experience-list" aria-label="Professional roles">
           {experience.map(job => (
-            <li className="experience-row" key={job.company}>
+            <li className="experience-row" key={`${job.company} ${job.role}`}>
               <p className="experience-date">{job.period}</p>
               <div>
                 <h3>{job.role}</h3>
@@ -144,7 +146,7 @@ function Testimonials() {
         <h2 className="display-heading title-mask" id="testimonials-heading"><span>Testimonials</span></h2>
         <figure className="testimonial">
           <div className="testimonial-portrait">
-            <img src={weddingPortrait} alt={weddingTestimonial.author} width={1464} height={2560} loading="lazy" decoding="async" />
+            <img src={weddingPortrait} alt={weddingTestimonial.author} width={640} height={1120} loading="lazy" decoding="async" />
           </div>
           <div className="testimonial-body">
             <Quote className="testimonial-mark" aria-hidden="true" />
@@ -160,35 +162,6 @@ function Testimonials() {
       </div>
     </section>
   )
-}
-
-function Copyright() {
-  const [year, setYear] = useState(() => new Date().getFullYear())
-
-  useEffect(() => {
-    let timer = 0
-
-    function updateYear() {
-      const now = new Date()
-      const currentYear = now.getFullYear()
-      const nextYear = new Date(currentYear + 1, 0, 1)
-
-      setYear(currentYear)
-      window.clearTimeout(timer)
-      // Wake at midnight on January 1, with a daily check on long-running tabs.
-      timer = window.setTimeout(updateYear, Math.min(nextYear.getTime() - now.getTime(), 86_400_000))
-    }
-
-    updateYear()
-    document.addEventListener("visibilitychange", updateYear)
-
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener("visibilitychange", updateYear)
-    }
-  }, [])
-
-  return <p>© {year} {profile.name}</p>
 }
 
 function Contact() {
@@ -209,7 +182,7 @@ function Contact() {
           </div>
         </div>
         <div className="footer-bottom">
-          <Copyright />
+          <p>© {new Date().getFullYear()} {profile.name}</p>
           <a href="#home">Back to top</a>
         </div>
       </div>
